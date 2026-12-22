@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Pinchy 小钳 · 放映中</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111315;color:#fff;font:15px -apple-system,"PingFang SC",sans-serif;display:grid;grid-template-rows:60px 1fr 90px;height:100vh}header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 4vw}header{font-weight:700}b{color:#ff6951;margin-right:8px}video{height:100%;max-height:calc(100vh - 150px);width:100%;background:black;display:block}main{display:grid;place-items:center;position:relative;min-height:0}aside{position:absolute;inset:0;pointer-events:none;display:grid;place-content:center;background:#0c1011;text-align:center;color:#cdd2d1;gap:18px}aside:before{content:"";margin:auto;width:116px;height:116px;background:url("data:image/webp;base64,__COMPANION__") 100% 0/200% 200% no-repeat;animation:look 1.3s ease-in-out infinite}@keyframes look{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-2deg)}}@media(prefers-reduced-motion:reduce){aside:before{animation:none}}aside[hidden]{display:none}button{position:absolute;inset:45% auto auto 50%;transform:translateX(-50%);background:#fa543e;color:white;border:0;border-radius:40px;padding:16px 30px;font-size:16px}h1,p{margin:4px 0}h1{font-size:20px}p,span{font-size:13px;color:#b3b6bb;font-weight:400}small{color:#c7ccc9}
+</style><header><div><b>●</b> Pinchy 小钳　<span>Mac 放映厅</span></div><span>电影预告</span></header><main><video controls playsinline muted preload="auto"></video><aside hidden>正在加载电影预览…</aside><button id="start">播放预览</button></main><footer><div><h1>正在选择电影</h1><p></p></div><small>可用手机控制播放</small></footer>
+<script>
+const v=document.querySelector('video'),btn=document.querySelector('button')
+const loading=document.querySelector('aside')
+v.onplaying=()=>{btn.hidden=true;loading.hidden=true}
+btn.onclick=()=>{btn.hidden=true; loading.hidden=false; v.play().catch(()=>btn.hidden=false)}
+</script></html>

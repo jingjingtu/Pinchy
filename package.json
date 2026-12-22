@@ -1,0 +1,18 @@
+{
+  "name": "pinchy",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:mac": "zsh scripts/build-mac.zsh"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

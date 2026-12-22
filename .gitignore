@@ -1,0 +1,13 @@
+node_modules/
+private/
+mac/bridge
+.DS_Store
+dist/
+*.mobileconfig
+.env
+.env.*
+*.log
+*.pem
+*.p12
+
+mac/input

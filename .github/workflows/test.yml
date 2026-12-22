@@ -1,0 +1,17 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node --check public/app.js && node --check server.mjs
+      - run: cat mac/Input.swift mac/Menu.swift > "$RUNNER_TEMP/main.swift" && swiftc -D PINCHY_MENU -typecheck "$RUNNER_TEMP/main.swift" && swiftc -typecheck mac/bridge.swift && swiftc -typecheck mac/Input.swift

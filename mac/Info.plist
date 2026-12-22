@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+ <key>CFBundleIdentifier</key><string>app.pinchy.mac</string>
+ <key>CFBundleExecutable</key><string>Pinchy</string>
+ <key>CFBundleIconFile</key><string>AppIcon</string>
+ <key>CFBundleName</key><string>Pinchy 小钳</string>
+ <key>CFBundleDisplayName</key><string>Pinchy 小钳</string>
+ <key>CFBundlePackageType</key><string>APPL</string>
+ <key>CFBundleVersion</key><string>4</string>
+ <key>CFBundleShortVersionString</key><string>0.3.1</string>
+ <key>LSUIElement</key><true/>
+ <key>LSMinimumSystemVersion</key><string>14.0</string>
+ <key>NSLocalNetworkUsageDescription</key><string>允许同一网络上的手机连接这台 Mac，发送指令和接收链接。</string>
+</dict></plist>
