@@ -19,12 +19,12 @@ em {font-style:normal;color:var(--red)}
 p {margin:0;color:#584848;font-size:28px;line-height:1.6;font-weight:500}
 .features {display:flex;align-items:center;gap:18px;font-weight:650;font-size:26px;margin-top:31px}
 .features i {border-radius:50%;width:6px;height:6px;background:#f18066}
-.phone {position:absolute;right:100px;top:44px;width:266px;background:#201f26;border:2px solid #574e4c;padding:6px;border-radius:41px;box-shadow:0 0 0 2px #f5eee8,0 0 0 4px #ab9488,4px 6px 0 2px #a0887e,13px 30px 44px #77302146;transform:rotate(6deg)}
+.phone {position:absolute;right:73px;top:44px;width:266px;background:#201f26;border:2px solid #574e4c;padding:6px;border-radius:41px;box-shadow:0 0 0 2px #f5eee8,0 0 0 4px #ab9488,4px 6px 0 2px #a0887e,13px 30px 44px #77302146;transform:rotate(6deg)}
 .phone img {width:100%;display:block;border-radius:33px}
 .mascot {position:absolute;right:338px;top:160px;width:390px;aspect-ratio:1;background:url(../../public/companion.webp) 0 100% /200% 200%;filter:drop-shadow(0 17px 14px #bc422533);transform:rotate(-9deg)}
 .spark {position:absolute;top:111px;left:707px;width:53px;color:#ffaf29}
-.spark.small {left:553px;top:366px;width:31px;color:#fb6b4d}
-.spark.last {left:1171px;top:455px;width:38px;color:#fffcf3}
+.spark.small {left:531px;top:363px;width:31px;color:#fb6b4d}
+.spark.last {left:1198px;top:455px;width:38px;color:#fffcf3}
 .en h1 {font-size:76px;line-height:1.12;letter-spacing:-3.9px}
 .en .copy {top:197px}
 .en .features {font-size:23px;gap:15px}
@@ -57,7 +57,7 @@ footer img {width:144px;border-radius:14px}
   <div class="ring"></div>
   <div class="brand"><img src="../../public/logo.svg" alt="">Pinchy <span>小钳</span></div>
   <div class="copy"><h1></h1><p></p><div class="features"></div></div>
-  <div class="phone"><img src="../../docs/pad.png" alt="触控板"></div>
+  <div class="phone"><img src="../../docs/home.png" alt="首页"></div>
   <div class="phone second" hidden><img src="../../docs/slides.png" alt="翻页"></div>
   <div class="mascot"></div>
   <svg class="spark" viewBox="0 0 50 50"><path fill="currentColor" d="M25 0Q28 22 50 25Q28 28 25 50Q22 28 0 25Q22 22 25 0"/></svg>
@@ -80,7 +80,10 @@ for(const name of ['small','last']){
   star.classList.add(name)
   $('main').append(star)
 }
+$('.phone img').alt = en?'Home':'首页'
 if(poster){
+  $('.phone img').src = '../../docs/pad.png'
+  $('.phone img').alt = en?'Trackpad':'触控板'
   document.body.classList.add('poster')
   $('#extra').hidden = $('.second').hidden = false
   $('h1').innerHTML = en?'Turn your phone into<br><em>a Mac remote.</em>':'用手机，<em>遥控 Mac。</em>'
