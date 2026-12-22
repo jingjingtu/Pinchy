@@ -1,15 +1,31 @@
 import {translationTools} from '/translate.js'
 const $=id=>document.getElementById(id)
 const paths={
- home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
- pad:'M3 4h18v16H3zM3 15h18m-9 0v5',
- type:'M2 5h20v14H2zM6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15.5h8',
+ home:'M3 10Q3 9 4 8.3L10.8 3a2 2 0 0 1 2.4 0L20 8.3Q21 9 21 10v9a2 2 0 0 1-2 2h-4v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H5a2 2 0 0 1-2-2Z',
+ pad:'M5 3.5h14a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5ZM3 15h18m-9 0v5',
+ type:'M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15.5h8',
  slides:'M2 4h20M4 4v12h16V4M12 16v5m-4 0h8M10 8l4 2-4 2Z',
- files:'M2 5h8l2 3h10v12H2zM2 11h20',
+ files:'M4 4h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 10h20',
  left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',
  cursor:'M5 3l14 10h-7l-4 7Z',send:'M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'
 }
 const svg=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+// On iOS the visual viewport shrinks when the keyboard opens. Keep controls clear of it.
+function watchKeyboard(page){
+ const viewport=window.visualViewport
+ if(!viewport)return
+ const sync=()=>{
+  if(!page.isConnected){
+   viewport.removeEventListener('resize',sync)
+   return
+  }
+  const typing=page.contains(document.activeElement)&&document.activeElement.matches('textarea,input:not([type=range],[type=file])')
+  page.classList.toggle('keyboard-visible',typing&&innerHeight-viewport.height>125&&viewport.scale<=1.05)
+ }
+ viewport.addEventListener('resize',sync)
+ page.addEventListener('focusin',sync)
+ page.addEventListener('focusout',()=>requestAnimationFrame(sync))
+}
 const tabs={home:'首页',pad:'触控板',type:'键盘',slides:'翻页',files:'文件'}
 const keys={esc:'Esc',tab:'Tab',up:'↑',backspace:'退格',left:'←',down:'↓',right:'→',enter:'回车',space:'空格'}
 const action=(op,label)=>'<button type="button" data-input="'+op+'">'+label+'</button>'
@@ -27,8 +43,7 @@ export function attachRemote({admin,api,toast,sync,esc}){
   wrap.id='homeView'
   while(page.children.length>1)wrap.append(page.children[1])
   page.append(wrap)
-  wrap.insertAdjacentHTML('beforebegin',`<nav class="switcher" aria-label="手机遥控">
-   ${Object.entries(tabs).map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(k==='home')+'">'+svg(k)+v+'<i></i></button>').join('')}</nav>
+  wrap.insertAdjacentHTML('beforebegin',`
    <div id="warning" hidden></div>
    <section class="remote" id="padView" hidden>
      <div class="between"><h2>触控板</h2><small>轻点左键 · 双指滚动</small></div>
@@ -51,6 +66,9 @@ export function attachRemote({admin,api,toast,sync,esc}){
    </section><section id="filesView" class="remote" hidden>${fileBox(false)}</section>`)
 
   translationTools($('typing'))
+  page.insertAdjacentHTML('beforeend',`<nav class="switcher" aria-label="手机遥控">
+   ${Object.entries(tabs).map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(k==='home')+'">'+svg(k)+v+'<i></i></button>').join('')}</nav>`)
+  watchKeyboard(page)
   function switchTo(k){
 
    for(const tab of page.querySelectorAll('[data-tab]')){

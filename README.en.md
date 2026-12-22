@@ -1,24 +1,28 @@
-<p align="center"><img src="docs/pinchy.jpg" width="100%" alt="Pinchy turns your phone into a trackpad, keyboard, presentation remote and file drop for your Mac"></p>
+<p align="center"><img src="docs/pinchy-en.jpg" width="100%" alt="Pinchy turns your phone into a trackpad, keyboard, presentation remote and file drop for your Mac"></p>
 
 <p align="center"><a href="README.md">简体中文</a>　·　<b>English</b>　·　<a href="https://github.com/jingjingtu/Pinchy/releases/latest">Release notes</a>　·　<a href="https://github.com/jingjingtu/Pinchy/issues">Report an issue</a></p>
 <p align="center"><a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.dmg"><img width="272" src="docs/download.svg" alt="Download Pinchy for Mac"></a></p>
 <p align="center"><a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.dmg"><b>Download DMG</b></a>　 · 　<a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.zip">ZIP archive</a>　 · 　<a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/SHA256SUMS.txt">Checksums</a><br><sub>Apple Silicon　·　macOS 14 or later　·　Mobile browser</sub></p>
 
-## Your Mac, within thumb’s reach
+## Control your Mac from your phone
 
-Walk away from the lectern and advance slides with your phone. Scroll through a recipe without touching the laptop. Send a PDF to your phone on your way out.
+Install **Pinchy** on your Mac, join the same trusted Wi-Fi network on both devices and scan the code in the menu bar dashboard. Your phone opens the remote in its browser. No phone app or account required.
 
-**Pinchy** lives in the Mac menu bar. Scan a QR code on the same trusted Wi-Fi network to start controlling your Mac. No phone app, cloud account or API key required. Remote controls and file transfers run over local HTTPS.
+Use the **bottom bar** to switch tools. Tap **Trackpad** to point at a chart, **Slides** to advance the presentation and **Files** to take the PDF with you. The tab bar tucks away when the on-screen keyboard opens. Switching tabs keeps your draft.
 
 <p align="center">
-  <img src="docs/pad.png" width="24%" alt="Trackpad gestures">
-  <img src="docs/type.png" width="24%" alt="Keyboard and translation">
-  <img src="docs/slides.png" width="24%" alt="Slide controls and timer">
-  <img src="docs/transfer.png" width="24%" alt="Two-way file transfers">
+  <img src="docs/home.png" width="19%" alt="Home and Mac commands">
+  <img src="docs/pad.png" width="19%" alt="Trackpad gestures">
+  <img src="docs/type.png" width="19%" alt="Keyboard and translation">
+  <img src="docs/slides.png" width="19%" alt="Slide controls and timer">
+  <img src="docs/transfer.png" width="19%" alt="Two-way file transfers">
 </p>
+
+[Chinese poster](docs/poster.jpg)　·　[English poster](docs/poster-en.jpg)
 
 | Tool | What you can do |
 | --- | --- |
+| **Home · 首页** | Send a link, adjust the Mac volume, search for a film or start a Tencent Meeting task. |
 | **Trackpad · 触控板** | Move with one finger, tap to click, hold to drag, scroll with two fingers or tap with two fingers to right-click. Adjust pointer speed. |
 | **Keyboard · 键盘** | Focus a field on your Mac and type Chinese, English or emoji on your phone. Send Enter, arrows, Backspace and Esc separately. |
 | **Translation · 中英互译** | Translate Chinese ↔ English in the phone keyboard or the Mac’s “Send to phone” panel. Review the translation before replacing or sending text. |
@@ -35,7 +39,7 @@ Walk away from the lectern and advance slides with your phone. Scroll through a 
 2. **Pair.** Keep the Mac awake and unlocked. Connect both devices to the same trusted Wi-Fi. Scan the dashboard QR code with your phone, or enter the displayed HTTPS address and six-digit code. Codes rotate every five minutes.
 3. **Verify.** Pinchy creates a local self-signed certificate. If your browser warns about it, compare the address and SHA-256 fingerprint against **HTTPS · 查看本机证书指纹** in the dashboard. Stop if either differs or cannot be verified.
 4. **Allow input.** Choose **开启鼠标与键盘权限** from the menu bar. Enable Pinchy in **System Settings → Privacy & Security → Accessibility**. File sharing works without this permission.
-5. **Present.** Start the slideshow and keep its window in front. On your phone, tap **翻页 → 下一页** to advance. The timer runs on the phone.
+5. **Present.** Start the slideshow and keep its window in front. In the bottom bar on your phone, tap **翻页** (Slides), then **下一页** (Next) to advance. The timer runs on the phone.
 
 > **Distribution note**　The current build is ad hoc signed and has not been signed with an Apple Developer ID or notarized by Apple. macOS may block a downloaded copy. Verify the source and checksum, review [Apple’s safety guidance](https://support.apple.com/en-us/102445) or build from source. Keep system protections enabled.
 
@@ -59,9 +63,13 @@ Tencent Meeting requires its signed-in desktop client, Accessibility and Screen 
 
 ## Mac dashboard
 
+Check the connection and input permissions here. In **发到手机**, paste a link and send it to your phone. Open **首页** on your phone to [see the link from your Mac](docs/phone.png).
+
 ![Pinchy dashboard with connection status, permissions and file transfers](docs/mac.png)
 
 ## Privacy and control
+
+Remote controls and file transfers use HTTPS on your local network.
 
 - The Mac dashboard listens on loopback at `127.0.0.1:8765`. The phone connects over LAN HTTPS on port `8766`. Do not expose these ports to the public internet.
 - The paired browser can control an unlocked Mac. Revoke trust if you lose or lend your phone. Select **退出并断开连接** to stop the service. Never type passwords through the remote keyboard.

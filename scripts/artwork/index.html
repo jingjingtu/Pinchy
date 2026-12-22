@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Pinchy · GitHub</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;font-family:-apple-system,"Helvetica Neue","PingFang SC",sans-serif;color:#24212e;--red:#f44f39}
+main {position:relative;width:100vw;height:100vh;overflow:hidden;background:
+ radial-gradient(ellipse at 80% 86%,#ffb69e 0,transparent 51%),
+ linear-gradient(115deg,#fff8f1 15%,#ffe8db 67%,#ffd3ba)}
+main::before {content:"";position:absolute;inset:0;background:radial-gradient(#ad4d3033 1.4px,transparent 1.6px) 0 0/23px 23px;mask-image:linear-gradient(115deg,transparent 24%,black)}
+.ring {position:absolute;right:-40px;bottom:-236px;width:820px;height:820px;border-radius:50%;border:2px solid #ffffffcc;box-shadow:0 0 0 60px #ffffff36,0 0 0 120px #ffffff30}
+.brand {position:absolute;top:68px;left:78px;display:flex;align-items:center;gap:16px;font-size:44px;font-weight:800;letter-spacing:-1.7px}
+.brand img {width:62px;height:62px;border-radius:17px}
+.brand span {font-size:.76em;font-weight:700;letter-spacing:-1px}
+.copy {position:absolute;left:76px;top:182px}
+h1 {margin:0 0 32px -4px;font-size:96px;line-height:1.13;letter-spacing:-5px;font-weight:800}
+em {font-style:normal;color:var(--red)}
+p {margin:0;color:#584848;font-size:28px;line-height:1.6;font-weight:500}
+.features {display:flex;align-items:center;gap:18px;font-weight:650;font-size:26px;margin-top:31px}
+.features i {border-radius:50%;width:6px;height:6px;background:#f18066}
+.phone {position:absolute;right:100px;top:44px;width:266px;background:#201f26;border:2px solid #574e4c;padding:6px;border-radius:41px;box-shadow:0 0 0 2px #f5eee8,0 0 0 4px #ab9488,4px 6px 0 2px #a0887e,13px 30px 44px #77302146;transform:rotate(6deg)}
+.phone img {width:100%;display:block;border-radius:33px}
+.mascot {position:absolute;right:338px;top:160px;width:390px;aspect-ratio:1;background:url(../../public/companion.webp) 0 100% /200% 200%;filter:drop-shadow(0 17px 14px #bc422533);transform:rotate(-9deg)}
+.spark {position:absolute;top:111px;left:707px;width:53px;color:#ffaf29}
+.spark.small {left:553px;top:366px;width:31px;color:#fb6b4d}
+.spark.last {left:1171px;top:455px;width:38px;color:#fffcf3}
+.en h1 {font-size:76px;line-height:1.12;letter-spacing:-3.9px}
+.en .copy {top:197px}
+.en .features {font-size:23px;gap:15px}
+.en p {font-size:25px}
+.en .small {top:487px;left:567px}
+.poster main {background:radial-gradient(ellipse at 50% 59%,#ffac8d,transparent 52%),linear-gradient(165deg,#fff9f1,#ffe4d4 54%,#ffd0bc)}
+.poster main::before {mask-image:linear-gradient(to bottom,transparent 15%,#000 58%,transparent 95%)}
+.poster .ring {right:85px;bottom:180px;width:910px;height:910px}
+.poster .brand {top:74px;left:72px}
+.poster .copy {top:189px;left:0;width:100%;text-align:center}
+.poster h1 {font-size:99px;line-height:1.16;letter-spacing:-5px;margin:0 0 21px}
+.poster p {font-size:34px;letter-spacing:.2px}
+.poster .phone {width:345px;right:153px;top:443px;transform:rotate(6deg);padding:8px;border-radius:53px}
+.poster .phone img {border-radius:44px}
+.poster .second {left:153px;top:443px;transform:rotate(-6deg)}
+.poster .mascot {width:354px;right:368px;top:740px;transform:rotate(-6deg)}
+.poster .spark {top:501px;left:512px;width:56px}
+.poster .small {top:904px;left:52px;width:52px;color:white}
+.poster .last {top:690px;left:971px;width:45px;color:#f7563c}
+.note {position:absolute;right:72px;top:93px;font-size:25px;color:#68544d;font-weight:550}
+footer {position:absolute;inset:auto 72px 56px;display:flex;align-items:center;justify-content:space-between}
+footer b {display:block;font-size:35px;letter-spacing:-.8px}
+footer small {display:block;font-size:25px;color:#684b42;margin-top:10px}
+footer img {width:144px;border-radius:14px}
+.poster.en p {font-size:30px}
+.poster.en .copy {top:172px}
+.poster.en h1 {letter-spacing:-2.8px;font-size:67px;line-height:1.01;margin-bottom:12px}
+</style>
+<main>
+  <div class="ring"></div>
+  <div class="brand"><img src="../../public/logo.svg" alt="">Pinchy <span>小钳</span></div>
+  <div class="copy"><h1></h1><p></p><div class="features"></div></div>
+  <div class="phone"><img src="../../docs/pad.png" alt="触控板"></div>
+  <div class="phone second" hidden><img src="../../docs/slides.png" alt="翻页"></div>
+  <div class="mascot"></div>
+  <svg class="spark" viewBox="0 0 50 50"><path fill="currentColor" d="M25 0Q28 22 50 25Q28 28 25 50Q22 28 0 25Q22 22 25 0"/></svg>
+  <div id="extra" hidden>
+    <div class="note">Apple Silicon　·　macOS 14+</div>
+    <footer><div><b>github.com/jingjingtu/Pinchy</b><small></small></div><img id="qr" alt="GitHub"></footer>
+  </div>
+</main>
+<script>
+const params = new URL(location).searchParams
+const en = params.has('en'), poster = params.has('poster')
+const $ = s => document.querySelector(s)
+if(en) {
+  document.documentElement.lang = 'en'
+  document.body.classList.add('en')
+  $('.brand span').hidden = true
+}
+for(const name of ['small','last']){
+  const star = $('.spark').cloneNode(true)
+  star.classList.add(name)
+  $('main').append(star)
+}
+if(poster){
+  document.body.classList.add('poster')
+  $('#extra').hidden = $('.second').hidden = false
+  $('h1').innerHTML = en?'Turn your phone into<br><em>a Mac remote.</em>':'用手机，<em>遥控 Mac。</em>'
+  $('p').textContent = en?'Move the pointer, type, present and share files.':'移动光标、打字、翻页、传文件，轻点底栏就能切换'
+  $('footer small').textContent = en?'Scan for Pinchy on GitHub  ·  Install on Mac only':'扫码查看 GitHub 项目　·　只需在 Mac 上安装'
+  $('.features').hidden = true
+}else{
+  $('h1').innerHTML = en?'Your phone.<br><em>Your remote.</em>':'用手机，<br><em>遥控 Mac。</em>'
+  $('p').textContent = en?'Scan to control your Mac over Wi-Fi.':'同一 Wi-Fi 扫码连接，手机免安装。'
+  $('.features').innerHTML = (en?['Trackpad','Keyboard','Slides','Files']:['触控板','键盘','翻页','文件']).join('<i></i>')
+}
+</script>
+</html>

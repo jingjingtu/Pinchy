@@ -3,24 +3,28 @@
 </p>
 
 <p align="center"><b>简体中文</b>　·　<a href="README.en.md">English</a>　·　<a href="https://github.com/jingjingtu/Pinchy/releases/latest">更新日志</a>　·　<a href="https://github.com/jingjingtu/Pinchy/issues">反馈问题</a></p>
-<p align="center"><a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.dmg"><img width="272" src="docs/download.svg" alt="下载 Mac 安装包"></a></p>
+<p align="center"><a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.dmg"><img width="272" src="docs/download-zh.svg" alt="下载 Mac 安装包"></a></p>
 <p align="center"><a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.dmg"><b>下载 DMG</b></a>　 · 　<a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/Pinchy-macOS-arm64.zip">ZIP 便携包</a>　 · 　<a href="https://github.com/jingjingtu/Pinchy/releases/latest/download/SHA256SUMS.txt">校验值</a><br><sub>Apple 芯片 Mac　·　macOS 14 或更新版本　·　手机浏览器扫码连接</sub></p>
 
-## 一部手机，接过 Mac 上的操作
+## 一部手机，遥控你的 Mac
 
-站在投影幕前，用拇指翻到下一页。坐回沙发，双指滚动网页，调低电影音量。散会后，把 Mac 上的 PDF 发回手机，出门接着看。
+把 **Pinchy 小钳** 装在 Mac 上。手机和电脑连上同一个可信 Wi-Fi，扫一下菜单栏控制台里的二维码，手机浏览器就能变成遥控器。手机免安装，也不用注册。
 
-**Pinchy 小钳** 常驻 Mac 菜单栏。手机与电脑连上同一个可信 Wi-Fi，扫码就能用。手机免装客户端，免注册，遥控与文件传输走局域网 HTTPS。
+演示时，点底栏的 **触控板**，滑动手指指向图表。点 **翻页** 继续讲，结束后切到 **文件**，把讲稿带回手机。打开 **键盘** 输入时，底栏会自动收起。切到别的页面再回来，没发出的文字还在。
 
 <p align="center">
-  <img src="docs/pad.png" width="24%" alt="触控板手势">
-  <img src="docs/type.png" width="24%" alt="输入文字与中英互译">
-  <img src="docs/slides.png" width="24%" alt="幻灯片翻页与计时">
-  <img src="docs/transfer.png" width="24%" alt="双向文件传输">
+  <img src="docs/home.png" width="19%" alt="首页与快捷指令">
+  <img src="docs/pad.png" width="19%" alt="触控板手势">
+  <img src="docs/type.png" width="19%" alt="键盘与中英互译">
+  <img src="docs/slides.png" width="19%" alt="幻灯片翻页与计时">
+  <img src="docs/transfer.png" width="19%" alt="双向文件传输">
 </p>
+
+[中文海报](docs/poster.jpg)　·　[英文海报](docs/poster-en.jpg)
 
 | 功能 | 可以怎么用 |
 | --- | --- |
+| **首页** | 发网页链接、调节 Mac 音量，也可以直接点「热门电影」「创建会议」或「加入会议」。 |
 | **触控板** | 单指移动、轻点左键、双击、长按拖动。双指滚动或轻点右键，指针速度随手调。 |
 | **键盘** | 在 Mac 选好输入框，用手机输入中文、英文和表情。回车、方向键、退格和 Esc 可单独发送。 |
 | **中英互译** | 在手机「键盘」或 Mac「发到手机」输入文字，展开「中英互译」。可切换方向，查看译文后再决定是否使用。 |
@@ -37,7 +41,7 @@
 2. **连接手机。** 保持 Mac 解锁、两端连接同一个可信 Wi-Fi。用手机相机扫控制台二维码，或打开控制台上的 HTTPS 地址，输入六位配对码。配对码每 5 分钟更新。
 3. **核对证书。** 手机首次访问时可能提示本地自签证书未受信任。在 Mac 展开「HTTPS · 查看本机证书指纹」，将地址及 SHA-256 指纹与手机浏览器显示的证书逐项比对。无法核实或不一致时停止连接。
 4. **开启遥控。** 在菜单栏点「开启鼠标与键盘权限」，在「系统设置 → 隐私与安全性 → 辅助功能」中允许小钳。只传文件可以跳过这步。
-5. **试着翻一页。** 在 Mac 开始放映，让演示窗口保持在前台。手机切到「翻页」，点「下一页」。点「开始计时」可在手机上查看用时。
+5. **试着翻一页。** 在 Mac 开始放映，让演示窗口保持在前台。在手机底栏点「翻页」，再点「下一页」。点「开始计时」可在手机上查看用时。
 
 > **安装提示**　当前发行包使用本地临时签名，尚未通过 Apple Developer ID 签名与公证。macOS 可能阻止打开。请先核实来源与校验值，参阅 [Apple 的应用安全说明](https://support.apple.com/zh-cn/102445)，或按下文从源码构建。无需关闭系统安全保护。
 
@@ -61,9 +65,13 @@
 
 ## Mac 控制台
 
+在这里查看手机连接状态和遥控权限。想把网页带走，就把链接粘贴到「发到手机」，点击发送。手机底栏点「首页」，就能[看到 Mac 发来的链接](docs/phone.png)。
+
 ![Pinchy 控制台，查看设备、授权状态、文件与任务记录](docs/mac.png)
 
 ## 数据与权限
+
+遥控指令和文件通过局域网 HTTPS 传输。
 
 - 控制台只在 Mac 本机的 `127.0.0.1:8765` 开放。手机通过局域网 HTTPS 端口 `8766` 连接。请勿把端口映射到公网。
 - 已配对的浏览器能控制解锁的 Mac。手机遗失或转交他人时，请在控制台撤销信任。菜单栏「退出并断开连接」可停止服务。请勿通过遥控键盘输入密码。
