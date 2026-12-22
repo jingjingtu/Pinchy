@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pinchy 小钳 · 随手连接</title>
+<meta name="description" content="电脑打开，手机扫码。免安装互传文件、文字和链接，遥控网页视频与演示。">
+<link rel="icon" href="./logo.svg"><link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./ui.css">
+</head><body><main>
+<header><div class="brand"><img src="./logo.svg" alt="" width="39" height="39"/>Pinchy <strong>小钳</strong></div><div id="badge"><i></i><span id="status">正在准备</span></div><button id="help">使用帮助</button></header>
+<section id="start">
+<div class="intro">
+<div class="scene"><span class="star">✦</span><button class="pet" aria-label="和小钳打招呼"></button><span class="star small">✦</span><span id="bubble" hidden></span></div>
+<h1>手机电脑，<em>一拍即合</em></h1><p>打开相机扫一扫，两台设备就能一起用。</p>
+<div class="features"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>文件互传</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V5a2 2 0 0 1 2-2h10v1"/></svg>共享文字</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8v6l5-3zM8 21h8"/></svg>放映遥控</span></div>
+</div>
+<div class="card pairing">
+<h2 id="headline">扫码连接这台电脑</h2>
+<div id="code"><canvas id="qr" hidden></canvas><div id="hint">正在生成配对码…</div></div>
+<p id="count">每次配对仅限一台手机</p>
+<div class="row"><button id="refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>换一个码</button><button id="copy" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V5a2 2 0 0 1 2-2h10v1"/></svg>复制配对链接</button></div>
+</div>
+</section>
+<section id="desk" hidden>
+<div class="bar"><div><button class="pet mini" aria-label="小钳提示"></button><div><h2 id="hello">手机已连接</h2><small id="pipe">连接中</small></div></div><button id="end">断开</button></div>
+<nav><button id="chatTab" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>互传</button><button id="showTab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8v6l5-3zM8 21h8"/></svg>遥控</button></nav>
+<div class="panels">
+<article class="card" id="transfer"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>文件与文字</h2>
+<div id="log" aria-live="polite"><div id="empty">传过来的内容会显示在这里</div></div>
+<textarea id="text" rows="3" maxlength="4000" placeholder="输入文字或粘贴链接…"></textarea>
+<div class="row"><button id="choose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm6 6h6m-3-3v6"/></svg>选文件</button><button id="send" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></svg>发送</button></div>
+<input id="upload" type="file" multiple hidden><small id="limit"></small>
+</article>
+<article class="card" id="theater"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8v6l5-3zM8 21h8"/></svg><span id="screenTitle">电脑放映</span></h2>
+<div id="stage"><div id="blank"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8v6l5-3zM8 21h8"/></svg></span><p id="guide">打开本地视频、PDF 或多张图片<br>用手机控制播放和翻页</p></div><video id="movie" playsinline controls hidden></video><canvas id="slide" hidden></canvas><img alt="当前图片" id="picture" hidden/><button id="full" aria-label="全屏" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+<div id="info">尚未打开内容</div>
+<div id="controls" hidden><input id="seek" type="range" min="0" step="1" value="0" aria-label="进度"/><div class="row"><button id="prev">上一页</button><button id="toggle" class="primary">播放</button><button id="next">下一页</button></div><button id="mute">静音</button></div>
+<button id="open" class="primary">选择放映文件</button><input hidden id="media" type="file" multiple accept="video/*,audio/*,image/*,.pdf"/>
+<small id="note">放映文件留在电脑上。PPT 请先导出为 PDF。</small>
+</article></div>
+</section>
+<footer><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span id="foot">免安装 · 无需注册 · 请勿公开配对码</span></footer>
+<dialog><h2>怎么使用小钳？</h2><p>1. 在电脑浏览器打开本站，用手机相机扫描屏幕上的二维码，在 Safari 或 Chrome 中打开。</p><p>2. 连接后，双方都能发送文字、链接和文件。在电脑上选择放映文件，手机切换到「遥控」就能操作。播放有声视频时，可能需要先在电脑点一次播放。</p><p>3. 请让两个页面保持打开。尽量使用同一个 Wi-Fi，无法直连时会改用加密中转。重新配对前请先保存收到的文件。</p><p>此体验版使用 EMQX 或 HiveMQ 公共测试服务传递加密的配对信息和中转消息。它们能看到连接信息及密文。请勿传输敏感信息。</p><p>只分享首页网址。配对码和配对链接是临时钥匙，仅供自己的设备使用。小钳只能控制本网页中的内容。</p><button class="primary" id="ok">知道了</button></dialog>
+<div id="toast" role="status" hidden></div>
+</main><script src="./pinchy.js" type="module"></script></body></html>

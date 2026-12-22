@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2=".85" y2=".95"><stop stop-color="#272839"/><stop offset=".65" stop-color="#151623"/><stop offset="1" stop-color="#11111c"/></linearGradient>
+  <linearGradient id="shell" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ff9760"/><stop offset=".42" stop-color="#ff6042"/><stop offset="1" stop-color="#f42d45"/></linearGradient>
+  <linearGradient id="joint" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#ff6643"/><stop offset="1" stop-color="#ff3648"/></linearGradient>
+ </defs>
+ <rect width="256" height="256" rx="57" fill="url(#bg)"/>
+ <path fill="url(#shell)" d="M65 155C47 127 50 91 75 66C91 50 113 42 139 42C145 42 148 49 143 53C130 66 123 75 119 87Q117 92 121 95L130 100Q134 102 132 107L128 117Q126 123 131 126Q139 132 147 129L158 123Q162 121 165 124L172 130Q175 133 179 128L199 103C204 96 212 99 211 108C205 160 160 192 112 183C94 180 75 171 65 155Z"/>
+ <path fill="url(#joint)" d="M51 170Q55 164 61 169Q78 187 104 193Q111 195 107 202L100 213Q96 220 87 218Q61 212 43 190Q39 184 43 179Z"/>
+ <path fill="#fff2d9" transform="translate(8 7) scale(.94)" d="M179 35Q181 29 184 35C189 55 193 59 213 65Q219 67 213 70C193 75 189 79 184 99Q181 105 179 99C173 79 169 75 149 70Q143 67 149 65C169 59 173 55 179 35Z"/>
+</svg>
